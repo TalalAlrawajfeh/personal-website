@@ -64,22 +64,22 @@ export const researchDiagrams: Record<string, ResearchDiagram> = {
       "When the output label space depends on sensitive data, its release must be included in the privacy analysis.",
   },
   "interpretable-private-continual-learning": {
-    heading: "Learning continually with interpretable classifiers",
+    heading: "Memory-free continual learning with DP prototypes",
     steps: [
       {
-        title: "Evolving tasks",
-        detail: "Learning from a sequence of datasets",
+        title: "Sequential tasks",
+        detail: "Embed new classes using a pretrained backbone",
       },
       {
-        title: "Prototype classifiers",
-        detail: "Represent classes through prototypes",
+        title: "DP prototypes",
+        detail: "Represent each class with a single private prototype",
       },
       {
-        title: "Research goal",
-        detail: "Combine interpretability with differential privacy",
+        title: "Interpretable decisions",
+        detail: "Nearest-prototype classification and visual proxies",
       },
     ],
     caption:
-      "This collaboration studies prototype-based classification for interpretable continual learning under differential privacy.",
+      "Each class is represented by a single differentially private prototype in a shared embedding space, enabling memory-free continual learning and interpretable predictions.",
   },
 };

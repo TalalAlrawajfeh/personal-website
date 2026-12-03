@@ -28,14 +28,18 @@ test("the actual CV preserves all sections, roles, bullets, skills, and citation
   assert.match(skills, /C&#39;|C#/);
   const experience = cv.sections[2].html;
   assert.equal((experience.match(/<article/g) ?? []).length, 4);
-  assert.equal((experience.match(/<li>/g) ?? []).length, 17);
-  assert.match(experience, /MessageDepot/);
+  assert.equal((experience.match(/<li>/g) ?? []).length, 16);
+  assert.match(experience, /Lean 4, Rocq/);
   assert.match(experience, /99% accuracy/);
   const publications = cv.sections[3].html;
-  assert.equal((publications.match(/<li>/g) ?? []).length, 4);
-  assert.match(publications, /Submitted to ICLR/);
+  assert.equal((publications.match(/<li>/g) ?? []).length, 5);
+  assert.match(publications, /href="https:\/\/arxiv.org\/abs\/2612.01358"/);
   assert.match(publications, /Wachirapatra Mahatubgris/);
   assert.match(publications, /href="https:\/\/arxiv.org\/abs\/2610.10068"/);
+  assert.match(
+    publications,
+    /href="https:\/\/talalalrawajfeh.eu\/blog\/mathematics-formalization\/"/,
+  );
   assert.equal((cv.sections[4].html.match(/<article/g) ?? []).length, 3);
   assert.match(cv.sections[4].html, /PhD in Science/);
   assert.match(cv.sections[4].html, /4.0\/4.0; first in class/);
